@@ -1,6 +1,6 @@
 # Maintainer: CharOfString <root@charofstring.cc>
 pkgname=gxde-image-viewer
-pkgver=1.7.6
+pkgver=1.7.7
 pkgrel=1
 pkgdesc='Image viewer for the GXDE desktop environment'
 arch=('x86_64' 'aarch64')
