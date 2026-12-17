@@ -18,8 +18,8 @@
 #include "navigationwidget.h"
 #include "contents/imageinfowidget.h"
 #include "scen/imageview.h"
-#include "dimagebutton.h"
 #include "widgets/pushbutton.h"
+#include "widgets/naviconbutton.h"
 
 #include "utils/baseutils.h"
 
@@ -36,21 +36,11 @@ void ViewPanel::initFloatingComponent()
 
 void ViewPanel::initSwitchButtons()
 {
-    using namespace utils::base;
-
-    DAnchors<DImageButton> pre_button = new DImageButton(this);
-    DAnchors<DImageButton> next_button = new DImageButton(this);
+    DAnchors<NavIconButton> pre_button = new NavIconButton(NavIconButton::Previous, this);
+    DAnchors<NavIconButton> next_button = new NavIconButton(NavIconButton::Next, this);
 
     pre_button->setObjectName("PreviousButton");
     next_button->setObjectName("NextButton");
-
-    if (dApp->viewerTheme->getCurrentTheme() == ViewerThemeManager::Dark) {
-        pre_button->setStyleSheet(getFileContent(":/resources/dark/qss/floating.qss"));
-        next_button->setStyleSheet(getFileContent(":/resources/dark/qss/floating.qss"));
-    } else {
-        pre_button->setStyleSheet(getFileContent(":/resources/light/qss/floating.qss"));
-        next_button->setStyleSheet(getFileContent(":/resources/light/qss/floating.qss"));
-    }
 
     pre_button.setAnchor(Qt::AnchorVerticalCenter, this, Qt::AnchorVerticalCenter);
     pre_button.setAnchor(Qt::AnchorLeft, this, Qt::AnchorLeft);
@@ -60,6 +50,8 @@ void ViewPanel::initSwitchButtons()
 
     pre_button->setFixedSize(100, 200);
     next_button->setFixedSize(100, 200);
+    pre_button->setIconSize(QSize(48, 48));
+    next_button->setIconSize(QSize(48, 48));
 
     pre_button->hide();
     next_button->hide();
@@ -67,26 +59,11 @@ void ViewPanel::initSwitchButtons()
     // pre_button.setLeftMargin(20);
     // next_button.setRightMargin(20);
 
-    connect(pre_button, &DImageButton::clicked, this, &ViewPanel::showPrevious);
-    connect(next_button, &DImageButton::clicked, this, &ViewPanel::showNext);
-
-    connect(dApp->viewerTheme, &ViewerThemeManager::viewerThemeChanged, this,
-            [=](ViewerThemeManager::AppTheme theme) {
-        if (theme == ViewerThemeManager::Dark) {
-            pre_button->setStyleSheet(getFileContent(
-                                         ":/resources/dark/qss/floating.qss"));
-            next_button->setStyleSheet(getFileContent(
-                                          ":/resources/dark/qss/floating.qss"));
-        } else {
-            pre_button->setStyleSheet(getFileContent(
-                                         ":/resources/light/qss/floating.qss"));
-            next_button->setStyleSheet(getFileContent(
-                                          ":/resources/light/qss/floating.qss"));
-        }
-    });
+    connect(pre_button, &NavIconButton::clicked, this, &ViewPanel::showPrevious);
+    connect(next_button, &NavIconButton::clicked, this, &ViewPanel::showNext);
 
     connect(this, &ViewPanel::mouseMoved, this, [=] {
-        DAnchors<DImageButton> pb = pre_button;
+        DAnchors<NavIconButton> pb = pre_button;
         if (m_info && m_info->visibleRegion().isNull()) {
             pb.setLeftMargin(0);
         } else {

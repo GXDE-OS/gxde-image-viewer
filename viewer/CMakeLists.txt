@@ -197,7 +197,7 @@ set(WIDGETS_SOURCES
     widgets/slider.cpp widgets/blureinfoframe.cpp widgets/separator.cpp
     widgets/thumbnaildelegate.cpp widgets/loadingicon.cpp widgets/pushbutton.cpp
     widgets/themewidget.cpp widgets/formlabel.cpp widgets/elidedlabel.cpp
-    widgets/returnbutton.cpp widgets/dspinner.cpp widgets/toast.cpp
+    widgets/returnbutton.cpp widgets/naviconbutton.cpp widgets/dspinner.cpp widgets/toast.cpp
     widgets/printoptionspage.cpp widgets/printhelper.cpp
 )
 

@@ -133,8 +133,8 @@ ImageStrip::ImageStrip(QWidget *parent)
     , m_listView(new ImageStripList(this))
     , m_model(new QStandardItemModel(this))
     , m_delegate(new ImageStripDelegate(this))
-    , m_prevBtn(new DImageButton(this))
-    , m_nextBtn(new DImageButton(this))
+    , m_prevBtn(new NavIconButton(NavIconButton::Previous, this))
+    , m_nextBtn(new NavIconButton(NavIconButton::Next, this))
     , m_hovered(false)
     , m_visibleY(0)
     , m_hiddenY(0)
@@ -178,31 +178,10 @@ void ImageStrip::initUI()
 
     m_prevBtn->setObjectName("ImageStripPrevButton");
     m_prevBtn->setFixedSize(ARROW_BUTTON_SIZE, ARROW_BUTTON_SIZE);
+    m_prevBtn->setIconSize(QSize(24, 24));
     m_nextBtn->setObjectName("ImageStripNextButton");
     m_nextBtn->setFixedSize(ARROW_BUTTON_SIZE, ARROW_BUTTON_SIZE);
-
-    QString prevNormal, prevHover, prevPress, nextNormal, nextHover, nextPress;
-    if (dApp->viewerTheme->getCurrentTheme() == ViewerThemeManager::Dark) {
-        prevNormal = ":/resources/dark/images/previous_normal.svg";
-        prevHover  = ":/resources/dark/images/previous_hover.svg";
-        prevPress  = ":/resources/dark/images/previous_press.svg";
-        nextNormal = ":/resources/dark/images/next_normal.svg";
-        nextHover  = ":/resources/dark/images/next_hover.svg";
-        nextPress  = ":/resources/dark/images/next_press.svg";
-    } else {
-        prevNormal = ":/resources/light/images/previous_normal.svg";
-        prevHover  = ":/resources/light/images/previous_hover.svg";
-        prevPress  = ":/resources/light/images/previous_press.svg";
-        nextNormal = ":/resources/light/images/next_normal.svg";
-        nextHover  = ":/resources/light/images/next_hover.svg";
-        nextPress  = ":/resources/light/images/next_press.svg";
-    }
-    m_prevBtn->setNormalPic(prevNormal);
-    m_prevBtn->setHoverPic(prevHover);
-    m_prevBtn->setPressPic(prevPress);
-    m_nextBtn->setNormalPic(nextNormal);
-    m_nextBtn->setHoverPic(nextHover);
-    m_nextBtn->setPressPic(nextPress);
+    m_nextBtn->setIconSize(QSize(24, 24));
 
     m_listView->setModel(m_model);
     m_listView->setItemDelegate(m_delegate);
@@ -235,8 +214,8 @@ void ImageStrip::initUI()
         }
     });
 
-    connect(m_prevBtn, &DImageButton::clicked, this, &ImageStrip::previousRequested);
-    connect(m_nextBtn, &DImageButton::clicked, this, &ImageStrip::nextRequested);
+    connect(m_prevBtn, &DIconButton::clicked, this, &ImageStrip::previousRequested);
+    connect(m_nextBtn, &DIconButton::clicked, this, &ImageStrip::nextRequested);
 
     connect(m_listView->horizontalScrollBar(), &QScrollBar::valueChanged,
             this, &ImageStrip::loadVisibleThumbnails);
@@ -431,19 +410,7 @@ void ImageStrip::onThemeChanged(ViewerThemeManager::AppTheme theme)
 {
     if (theme == ViewerThemeManager::Dark) {
         setCoverBrush(QBrush(QColor(40, 40, 40, 200)));
-        m_prevBtn->setNormalPic(":/resources/dark/images/previous_normal.svg");
-        m_prevBtn->setHoverPic(":/resources/dark/images/previous_hover.svg");
-        m_prevBtn->setPressPic(":/resources/dark/images/previous_press.svg");
-        m_nextBtn->setNormalPic(":/resources/dark/images/next_normal.svg");
-        m_nextBtn->setHoverPic(":/resources/dark/images/next_hover.svg");
-        m_nextBtn->setPressPic(":/resources/dark/images/next_press.svg");
     } else {
         setCoverBrush(QBrush(QColor(255, 255, 255, 200)));
-        m_prevBtn->setNormalPic(":/resources/light/images/previous_normal.svg");
-        m_prevBtn->setHoverPic(":/resources/light/images/previous_hover.svg");
-        m_prevBtn->setPressPic(":/resources/light/images/previous_press.svg");
-        m_nextBtn->setNormalPic(":/resources/light/images/next_normal.svg");
-        m_nextBtn->setHoverPic(":/resources/light/images/next_hover.svg");
-        m_nextBtn->setPressPic(":/resources/light/images/next_press.svg");
     }
 }

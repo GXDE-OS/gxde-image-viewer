@@ -25,7 +25,7 @@
 #include <QStyledItemDelegate>
 #include <QStandardItemModel>
 #include <QTimer>
-#include <dimagebutton.h>
+#include "widgets/naviconbutton.h"
 
 DWIDGET_USE_NAMESPACE
 
@@ -89,8 +89,8 @@ private:
     ImageStripList *m_listView;
     QStandardItemModel *m_model;
     ImageStripDelegate *m_delegate;
-    DImageButton *m_prevBtn;
-    DImageButton *m_nextBtn;
+    NavIconButton *m_prevBtn;
+    NavIconButton *m_nextBtn;
     QString m_currentPath;
     QSet<int> m_loadedRows;
     bool m_hovered;

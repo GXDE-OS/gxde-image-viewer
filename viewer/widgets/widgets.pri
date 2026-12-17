@@ -22,6 +22,7 @@ HEADERS += \
     $$PWD/formlabel.h \
     $$PWD/elidedlabel.h \
     $$PWD/returnbutton.h \
+    $$PWD/naviconbutton.h \
     $$PWD/dspinner.h \
     $$PWD/toast.h \
     $$PWD/printoptionspage.h \
@@ -47,6 +48,7 @@ SOURCES += \
     $$PWD/formlabel.cpp \
     $$PWD/elidedlabel.cpp \
     $$PWD/returnbutton.cpp \
+    $$PWD/naviconbutton.cpp \
     $$PWD/dspinner.cpp \
     $$PWD/toast.cpp \
     $$PWD/printoptionspage.cpp \
