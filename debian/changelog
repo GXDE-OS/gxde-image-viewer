@@ -1,3 +1,9 @@
+gxde-image-viewer (1.7.8) UNRELEASED; urgency=medium
+
+  * 修复 Debian 构建误用 Qt5 qmake 导致 1.7.7 构建失败的问题，显式使用 Qt6 qmake6 构建
+
+ -- shenmo <shenmo@spark-app.store>  Sun, 20 Dec 2026 02:45:00 +0800
+
 gxde-image-viewer (1.7.7) UNRELEASED; urgency=medium
 
   * 改用 dtk2widget-qt6 标准箭头按钮，修复左右切换图片按钮的背景阴影
