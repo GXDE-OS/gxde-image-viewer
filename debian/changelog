@@ -1,3 +1,9 @@
+gxde-image-viewer (1.7.9) UNRELEASED; urgency=medium
+
+  * 为悬浮在图片上的左右切换按钮恢复半透明圆角背景，提高可见性；底部图片条箭头保持无背景
+
+ -- shenmo <shenmo@spark-app.store>  Sun, 20 Dec 2026 10:31:00 +0800
+
 gxde-image-viewer (1.7.8) UNRELEASED; urgency=medium
 
   * 修复 Debian 构建误用 Qt5 qmake 导致 1.7.7 构建失败的问题，显式使用 Qt6 qmake6 构建
