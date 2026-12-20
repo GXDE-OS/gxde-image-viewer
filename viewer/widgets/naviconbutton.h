@@ -19,6 +19,11 @@
 
 #include <DIconButton>
 
+class QEnterEvent;
+class QEvent;
+class QPaintEvent;
+class QPainter;
+
 class NavIconButton : public Dtk::Widget::DIconButton
 {
     Q_OBJECT
@@ -34,10 +39,21 @@ public:
     Direction direction() const;
     void setDirection(Direction direction);
 
+    // 是否在图标后面绘制一个半透明圆角背景，用于悬浮在图片上的切换按钮。
+    void setBackdropEnabled(bool enabled);
+    bool isBackdropEnabled() const;
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
+    void enterEvent(QEnterEvent *event) override;
+    void leaveEvent(QEvent *event) override;
+
 private:
     void updateIcon();
+    void paintBackdrop(QPainter *painter) const;
 
     Direction m_direction;
+    bool m_backdropEnabled = false;
 };
 
 #endif // NAVICONBUTTON_H

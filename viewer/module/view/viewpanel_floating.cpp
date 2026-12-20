@@ -52,6 +52,8 @@ void ViewPanel::initSwitchButtons()
     next_button->setFixedSize(100, 200);
     pre_button->setIconSize(QSize(48, 48));
     next_button->setIconSize(QSize(48, 48));
+    pre_button->setBackdropEnabled(true);
+    next_button->setBackdropEnabled(true);
 
     pre_button->hide();
     next_button->hide();

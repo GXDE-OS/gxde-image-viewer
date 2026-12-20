@@ -19,8 +19,12 @@
 #include "controller/viewerthememanager.h"
 
 #include <QColor>
+#include <QEnterEvent>
+#include <QEvent>
 #include <QIcon>
+#include <QPaintEvent>
 #include <QPainter>
+#include <QPen>
 #include <QPixmap>
 #include <QStyle>
 
@@ -29,6 +33,10 @@ namespace {
 // 使用图标主题中的标准箭头，并以高分辨率位图重新着色，避免依赖
 // 自带 SVG 图标中的背景与阴影。
 const int ICON_RASTER_SIZE = 128;
+
+// 悬浮切换按钮背景相对图标区域留出的边距（48px 图标对应 60x60 背景）。
+const int BACKDROP_PADDING = 6;
+const int BACKDROP_RADIUS = 12;
 
 QPixmap tintPixmap(QPixmap pixmap, const QColor &color)
 {
@@ -75,11 +83,28 @@ NavIconButton::NavIconButton(Direction direction, QWidget *parent)
             this, [this](ViewerThemeManager::AppTheme) {
         updateIcon();
     });
+
+    connect(this, &QAbstractButton::pressed, this, [this]() { update(); });
+    connect(this, &QAbstractButton::released, this, [this]() { update(); });
 }
 
 NavIconButton::Direction NavIconButton::direction() const
 {
     return m_direction;
+}
+
+void NavIconButton::setBackdropEnabled(bool enabled)
+{
+    if (m_backdropEnabled == enabled)
+        return;
+
+    m_backdropEnabled = enabled;
+    update();
+}
+
+bool NavIconButton::isBackdropEnabled() const
+{
+    return m_backdropEnabled;
 }
 
 void NavIconButton::setDirection(Direction direction)
@@ -89,6 +114,61 @@ void NavIconButton::setDirection(Direction direction)
 
     m_direction = direction;
     updateIcon();
+}
+
+void NavIconButton::paintEvent(QPaintEvent *event)
+{
+    if (m_backdropEnabled) {
+        QPainter painter(this);
+        paintBackdrop(&painter);
+    }
+
+    DIconButton::paintEvent(event);
+}
+
+void NavIconButton::enterEvent(QEnterEvent *event)
+{
+    DIconButton::enterEvent(event);
+    update();
+}
+
+void NavIconButton::leaveEvent(QEvent *event)
+{
+    DIconButton::leaveEvent(event);
+    update();
+}
+
+void NavIconButton::paintBackdrop(QPainter *painter) const
+{
+    painter->setRenderHint(QPainter::Antialiasing, true);
+
+    const bool dark = dApp->viewerTheme->getCurrentTheme() == ViewerThemeManager::Dark;
+    const bool hovered = underMouse();
+    const bool pressed = isDown();
+
+    QColor background;
+    QColor border;
+    if (dark) {
+        background = pressed ? QColor(0, 0, 0, 210)
+                             : hovered ? QColor(0, 0, 0, 184)
+                                       : QColor(0, 0, 0, 153);
+        border = QColor(255, 255, 255, 51);
+    } else {
+        background = pressed ? QColor(255, 255, 255, 255)
+                             : hovered ? QColor(255, 255, 255, 245)
+                                       : QColor(255, 255, 255, 224);
+        border = QColor(0, 0, 0, 31);
+    }
+
+    const QSize iconSz = iconSize();
+    const int iconSide = iconSz.isValid() ? qMax(iconSz.width(), iconSz.height()) : 48;
+    const int side = iconSide + BACKDROP_PADDING * 2;
+    const QRectF rect((width() - side) / 2.0, (height() - side) / 2.0, side, side);
+
+    painter->setPen(QPen(border, 1));
+    painter->setBrush(background);
+    painter->drawRoundedRect(rect.adjusted(0.5, 0.5, -0.5, -0.5),
+                             BACKDROP_RADIUS, BACKDROP_RADIUS);
 }
 
 void NavIconButton::updateIcon()
